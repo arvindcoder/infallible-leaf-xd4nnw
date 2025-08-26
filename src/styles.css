@@ -1,0 +1,162 @@
+/* Global reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  color: #fff;
+  padding: 40px;
+  perspective: 1000px; /* simulate depth */
+}
+
+/* App container */
+.App {
+  max-width: 950px;
+  margin: auto;
+  padding: 50px;
+  border-radius: 25px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5),
+    inset 0 4px 15px rgba(255, 255, 255, 0.1), 0 0 40px rgba(0, 150, 255, 0.4);
+  transform: rotateX(2deg) rotateY(2deg); /* slight tilt for 12D */
+  transition: 0.5s ease;
+}
+
+.App:hover {
+  transform: rotateX(0deg) rotateY(0deg) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6),
+    inset 0 4px 20px rgba(255, 255, 255, 0.1), 0 0 60px rgba(0, 180, 255, 0.6);
+}
+
+/* Titles */
+.App h1 {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #ff8a00, #e52e71);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 20px rgba(218, 88, 173, 0.8);
+}
+
+.App h2 {
+  font-size: 1rem;
+  margin-bottom: 30px;
+  opacity: 0.8;
+}
+
+/* Inputs */
+.App input {
+  width: 28%;
+  padding: 14px;
+  margin: 10px 6px;
+  border: none;
+  border-radius: 14px;
+  outline: none;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  color: #fff;
+  font-weight: 500;
+  box-shadow: inset 4px 4px 12px rgba(0, 0, 0, 0.4),
+    inset -4px -4px 12px rgba(255, 255, 255, 0.05),
+    0 0 15px rgba(0, 200, 255, 0.4);
+  transition: 0.3s ease;
+}
+
+.App input:focus {
+  box-shadow: 0 0 20px rgba(0, 200, 255, 0.9);
+  transform: scale(1.05);
+}
+
+/* Main button */
+.App button {
+  padding: 14px 28px;
+  margin: 14px 10px;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff);
+  box-shadow: 0 8px 20px rgba(0, 150, 255, 0.6),
+    inset 2px 2px 8px rgba(255, 255, 255, 0.2),
+    inset -2px -2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s ease;
+}
+
+.App button:hover {
+  transform: translateY(-4px) scale(1.05);
+  background: linear-gradient(135deg, #0072ff, #00c6ff);
+  box-shadow: 0 12px 25px rgba(0, 200, 255, 0.9);
+}
+
+/* User card */
+.user-card {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 22px;
+  margin: 20px 0;
+  border-radius: 20px;
+  text-align: left;
+  color: #fff;
+  box-shadow: 8px 8px 25px rgba(0, 0, 0, 0.6),
+    -8px -8px 25px rgba(255, 255, 255, 0.05), 0 0 30px rgba(0, 200, 255, 0.4);
+  transform: translateZ(20px);
+  transition: 0.4s ease;
+}
+
+.user-card:hover {
+  transform: translateZ(40px) scale(1.05) rotateX(1deg);
+  box-shadow: 12px 12px 35px rgba(0, 0, 0, 0.7), 0 0 50px rgba(0, 200, 255, 0.7);
+}
+
+/* User text */
+.user-card h4 {
+  margin: 6px 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Card buttons */
+.user-card button {
+  font-size: 0.9rem;
+  padding: 8px 16px;
+  border-radius: 10px;
+  margin-top: 12px;
+  margin-right: 12px;
+}
+
+/* Delete button */
+.user-card button:nth-of-type(1) {
+  background: linear-gradient(145deg, #ff416c, #ff4b2b);
+  box-shadow: 0 6px 15px rgba(255, 75, 43, 0.6);
+}
+
+.user-card button:nth-of-type(1):hover {
+  background: linear-gradient(145deg, #ff4b2b, #ff416c);
+  box-shadow: 0 10px 25px rgba(255, 75, 43, 0.9);
+}
+
+/* Edit button */
+.user-card button:nth-of-type(2) {
+  background: linear-gradient(145deg, #00b09b, #96c93d);
+  box-shadow: 0 6px 15px rgba(0, 176, 155, 0.6);
+}
+
+.user-card button:nth-of-type(2):hover {
+  background: linear-gradient(145deg, #96c93d, #00b09b);
+  box-shadow: 0 10px 25px rgba(0, 176, 155, 0.9);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .App input {
+    width: 90%;
+    margin: 12px auto;
+    display: block;
+  }
+}
